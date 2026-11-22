@@ -13,6 +13,6 @@
 5. AI assistant: summarises open tasks and suggests what to prioritise ❌
 
 ## Links
-- Live app: <url>  ·  Demo video: <url>  ·  Auth PR: [Auth and User API PR](https://github.com/TechbyPanda/Hammoq_Task_Manager/pull/1)<url>
+- Live app: [Link](https://www.youtube.com/watch?v=eRGvwEIKKZ0)  ·  Demo video: <url>  ·  Auth PR: [Auth and User API PR](https://github.com/TechbyPanda/Hammoq_Task_Manager/pull/1)<url>
 - Frontend docs: [apps/web/README.md](apps/web/README.md)
 - Backend docs: [apps/backend/README.md](apps/backend/README.md)
