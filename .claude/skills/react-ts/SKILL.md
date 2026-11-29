@@ -149,6 +149,8 @@ One file-naming rule per repo (`task.service.ts` or `tasks.service.ts`, not both
 
 - Whatever the order, a change isn't done until a test proves it.
 - Never edit a test just to make it pass. A test that changes needs its own reason.
+- **Before writing or fixing tests, read [testing.md](testing.md)** in this skill's folder: setup, naming,
+  examples per layer, and how to debug a failure.
 - Design for it: logic in pure functions (validation, mapping, formatting) gets plain unit tests, with no
   rendering needed.
 - Components are tested by behaviour (Testing Library): what the user sees and does, not internal state or

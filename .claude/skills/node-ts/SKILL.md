@@ -198,6 +198,8 @@ Backend contracts are usually known up front, so most backend work can be test-f
 
 - Whatever the order, a change isn't done until a test proves it.
 - Never edit a test just to make it pass. A test that changes needs its own reason.
+- **Before writing or fixing tests, read [testing.md](testing.md)** in this skill's folder: setup, naming,
+  examples per layer, and how to debug a failure.
 - Design for it: business rules as pure functions get plain unit tests; services get unit tests with fake
   repositories passed in.
 - Endpoints get integration tests (Supertest or the framework's injector) against a real test database,
