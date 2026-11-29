@@ -1,4 +1,4 @@
-import { EditTaskPage } from "../../../../components/EditTaskPage";
+import { EditTaskPage } from "@/features/tasks/components/EditTaskPage/EditTaskPage";
 
 type EditTaskPageProps = {
   params: Promise<{ id: string }>;

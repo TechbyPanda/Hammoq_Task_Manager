@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { Button, ButtonLink } from "./Button";
-import { ErrorMessage } from "./ErrorMessage";
-import { LoadingMessage } from "./LoadingMessage";
-import { ROUTES } from "../constants/routes";
-import { TASK_MESSAGES } from "../constants/task";
-import { useTask } from "../hooks/useTask";
-import { useDeleteTask } from "../hooks/useTaskMutations";
-import type { Task } from "../types/task";
+import { Button, ButtonLink } from "@/components/ui/Button/Button";
+import { ErrorMessage } from "@/components/ui/FeedbackMessage/ErrorMessage";
+import { LoadingMessage } from "@/components/ui/FeedbackMessage/LoadingMessage";
+import { ROUTES } from "@/constants/routes";
+import { TASK_MESSAGES } from "@/features/tasks/task.constants";
+import { useTask } from "@/features/tasks/hooks/useTask";
+import { useDeleteTask } from "@/features/tasks/hooks/useTaskMutations";
+import type { Task } from "@/features/tasks/task.types";
 import styles from "./TaskDetailPage.module.css";
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("en", {

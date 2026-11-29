@@ -147,3 +147,28 @@ Naming & Structure
 Guiding Principle
 
 The primary goal is to make the code easy to read, reason about, test, and maintain. Whenever adding state or an effect, first ask whether the same outcome can be achieved with simpler, more declarative code.
+11. Folder Structure (apps/web)
+
+Feature-first, mirroring the backend's modules/. One rule decides where code goes:
+used by one feature → inside that feature; used by two or more → move it up to a shared folder.
+
+```
+app/                         Routing only. page.tsx = metadata + render one page component. No hooks, no logic.
+components/ui/<Name>/        Generic UI used across features (Button, FormField, FeedbackMessage). No API calls.
+features/<feature>/
+  components/<Name>/         <Name>.tsx + <Name>.module.css, one component per folder
+  hooks/                     use<Thing>.ts: React Query queries/mutations, feature state
+  <feature>.service.ts       plain async API calls (no React)
+  <feature>.types.ts         types for this feature
+  <feature>.constants.ts     limits, messages, options
+  <feature>.validation.ts    pure validation functions
+constants/                   app-wide only: api.ts (endpoints), routes.ts, queryKeys.ts
+lib/                         app-wide infrastructure: apiClient.ts
+```
+
+Rules:
+
+* Imports across folders use the `@/` alias (`@/features/auth/auth.types`). Same-folder imports use `./`.
+* Named exports for components and hooks. `export default` only where Next.js requires it (page.tsx, layout.tsx).
+* Pages that use hooks are `"use client"` components in `features/<feature>/components/<Name>Page/`; the route file in `app/` stays a Server Component.
+* No empty placeholder files or folders. Create a folder when the first file needs it.

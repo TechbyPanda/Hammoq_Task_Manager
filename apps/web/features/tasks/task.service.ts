@@ -1,6 +1,6 @@
-import { API_ENDPOINTS } from "../constants/api";
-import { apiClient } from "../lib/apiClient";
-import type { Task, TaskFormValues, TaskListResponse } from "../types/task";
+import { API_ENDPOINTS } from "@/constants/api";
+import { apiClient } from "@/lib/apiClient";
+import type { Task, TaskFormValues, TaskListResponse } from "./task.types";
 
 const taskUrl = (id: string) => `${API_ENDPOINTS.TASKS}/${encodeURIComponent(id)}`;
 

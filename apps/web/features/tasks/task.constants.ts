@@ -1,4 +1,4 @@
-import type { TaskStatus } from "../types/task";
+import type { TaskStatus } from "./task.types";
 
 export const TASK_STATUS_OPTIONS: ReadonlyArray<{ value: TaskStatus; label: string }> = [
   { value: "todo", label: "To Do" },

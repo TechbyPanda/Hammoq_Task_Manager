@@ -1,10 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ROUTES } from "../constants/routes";
-import { useCreateTask } from "../hooks/useTaskMutations";
-import type { TaskFormValues } from "../types/task";
-import { TaskFormPage } from "./TaskFormPage";
+import { ROUTES } from "@/constants/routes";
+import { useCreateTask } from "@/features/tasks/hooks/useTaskMutations";
+import type { TaskFormValues } from "@/features/tasks/task.types";
+import { TaskFormPage } from "@/features/tasks/components/TaskFormPage/TaskFormPage";
 
 export function NewTaskPage() {
   const router = useRouter();

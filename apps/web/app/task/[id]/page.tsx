@@ -1,4 +1,4 @@
-import { TaskDetailPage } from "../../../components/TaskDetailPage";
+import { TaskDetailPage } from "@/features/tasks/components/TaskDetailPage/TaskDetailPage";
 
 type TaskPageProps = {
   params: Promise<{ id: string }>;

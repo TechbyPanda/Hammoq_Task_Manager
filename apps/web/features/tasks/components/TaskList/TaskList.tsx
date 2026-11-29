@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ROUTES } from "../constants/routes";
-import { TASK_STATUS_OPTIONS } from "../constants/task";
-import type { Task } from "../types/task";
+import { ROUTES } from "@/constants/routes";
+import { TASK_STATUS_OPTIONS } from "@/features/tasks/task.constants";
+import type { Task } from "@/features/tasks/task.types";
 import styles from "./TaskList.module.css";
 
 export function TaskList({ tasks }: { tasks: Task[] }) {

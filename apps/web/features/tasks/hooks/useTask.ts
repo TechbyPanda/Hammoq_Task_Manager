@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { QUERY_KEYS } from "../constants/queryKeys";
-import { getTask } from "../services/task.service";
+import { QUERY_KEYS } from "@/constants/queryKeys";
+import { getTask } from "@/features/tasks/task.service";
 
 export function useTask(id: string) {
   return useQuery({

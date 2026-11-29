@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { QUERY_KEYS } from "../constants/queryKeys";
-import { createTask, deleteTask, updateTask } from "../services/task.service";
-import type { TaskFormValues } from "../types/task";
+import { QUERY_KEYS } from "@/constants/queryKeys";
+import { createTask, deleteTask, updateTask } from "@/features/tasks/task.service";
+import type { TaskFormValues } from "@/features/tasks/task.types";
 
 // Each mutation refreshes the task list afterwards so the board never shows stale data.
 

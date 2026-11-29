@@ -1,14 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ErrorMessage } from "./ErrorMessage";
-import { LoadingMessage } from "./LoadingMessage";
-import { TaskFormPage, TaskFormStatus } from "./TaskFormPage";
-import { ROUTES } from "../constants/routes";
-import { TASK_MESSAGES } from "../constants/task";
-import { useTask } from "../hooks/useTask";
-import { useUpdateTask } from "../hooks/useTaskMutations";
-import type { TaskFormValues } from "../types/task";
+import { ErrorMessage } from "@/components/ui/FeedbackMessage/ErrorMessage";
+import { LoadingMessage } from "@/components/ui/FeedbackMessage/LoadingMessage";
+import { TaskFormPage, TaskFormStatus } from "@/features/tasks/components/TaskFormPage/TaskFormPage";
+import { ROUTES } from "@/constants/routes";
+import { TASK_MESSAGES } from "@/features/tasks/task.constants";
+import { useTask } from "@/features/tasks/hooks/useTask";
+import { useUpdateTask } from "@/features/tasks/hooks/useTaskMutations";
+import type { TaskFormValues } from "@/features/tasks/task.types";
 
 export function EditTaskPage({ taskId }: { taskId: string }) {
   const router = useRouter();

@@ -1,14 +1,14 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { Button, ButtonLink } from "./Button";
-import { ErrorMessage } from "./ErrorMessage";
+import { Button, ButtonLink } from "@/components/ui/Button/Button";
+import { ErrorMessage } from "@/components/ui/FeedbackMessage/ErrorMessage";
 import {
   TASK_DESCRIPTION_MAX_LENGTH,
   TASK_STATUS_OPTIONS,
   TASK_TITLE_MAX_LENGTH,
-} from "../constants/task";
-import type { TaskFormValues, TaskStatus } from "../types/task";
+} from "@/features/tasks/task.constants";
+import type { TaskFormValues, TaskStatus } from "@/features/tasks/task.types";
 import styles from "./TaskForm.module.css";
 
 export type TaskFormProps = {

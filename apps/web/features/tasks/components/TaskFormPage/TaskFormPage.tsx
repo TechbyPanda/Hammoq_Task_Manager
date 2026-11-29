@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ROUTES } from "../constants/routes";
-import { TaskForm, type TaskFormProps } from "./TaskForm";
+import { ROUTES } from "@/constants/routes";
+import { TaskForm, type TaskFormProps } from "@/features/tasks/components/TaskForm/TaskForm";
 import styles from "./TaskFormPage.module.css";
 
 type TaskFormPageProps = Omit<TaskFormProps, "cancelHref"> & {
