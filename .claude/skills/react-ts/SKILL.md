@@ -94,6 +94,9 @@ One file-naming rule per repo (`task.service.ts` or `tasks.service.ts`, not both
 
 ## 5. Components and state
 
+- **Before building or restyling any screen or component, read [ui.md](ui.md)** in this skill's folder:
+  HTML, accessibility, CSS, design tokens, UX rules and the visual check. A new screen with no spec and no
+  answers about its users, data, actions and states: ask first, don't design from a one-line request.
 - **Reuse before you build.** Search `components/ui`, `shared/` or the design system first, and use what
   exists even if it differs slightly from the mock. Ask before building a parallel component.
 - A component does one thing. When a second feature (a new tab, a new panel) grows inside it, extract it
@@ -180,3 +183,7 @@ Run `git diff <base-branch>` and read every line as the reviewer:
 **Proof**
 - [ ] Type-check and lint pass (repo scripts, or `npx tsc --noEmit`); tests added or updated and passing.
 - [ ] Happy path and one failure path checked in the browser.
+
+## Lessons
+<!-- Rules learned from real work, added only after the user approves (see .claude/skills/GROWING.md).
+     Format: - YYYY-MM-DD: <rule> (why: <one clause>) -->

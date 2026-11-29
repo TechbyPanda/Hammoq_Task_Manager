@@ -1,6 +1,10 @@
 import type { Request, Response } from "express";
 import * as authService from "./auth.service.js";
-import { AUTH_COOKIE_NAME, AUTH_COOKIE_OPTIONS } from "./auth.token.js";
+import {
+  AUTH_COOKIE_CLEAR_OPTIONS,
+  AUTH_COOKIE_NAME,
+  AUTH_COOKIE_OPTIONS,
+} from "./auth.token.js";
 import type { SignInInput, SignUpInput } from "./auth.validator.js";
 
 export const signUp = async (req: Request, res: Response) => {
@@ -16,8 +20,6 @@ export const signIn = async (req: Request, res: Response) => {
 };
 
 export const signOut = (_req: Request, res: Response) => {
-  // maxAge must be omitted when clearing, otherwise Express sets a new expiry instead.
-  const { maxAge: _maxAge, ...clearOptions } = AUTH_COOKIE_OPTIONS;
-  res.clearCookie(AUTH_COOKIE_NAME, clearOptions);
+  res.clearCookie(AUTH_COOKIE_NAME, AUTH_COOKIE_CLEAR_OPTIONS);
   res.status(204).end();
 };

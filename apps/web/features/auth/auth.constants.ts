@@ -1,3 +1,6 @@
+// Set (httpOnly) by the API on sign-in; the proxy only checks that it exists.
+export const AUTH_COOKIE_NAME = "access_token";
+
 // Same limits as the backend validators (auth.validator.ts, user.validator.ts),
 // so the browser catches mistakes before a network round-trip.
 export const NAME_MAX_LENGTH = 100;

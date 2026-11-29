@@ -233,3 +233,7 @@ Run `git diff <base-branch>` and read every line as the reviewer:
 
 **Proof**
 - [ ] Type-check and lint pass; tests added or updated, including failure paths, and passing.
+
+## Lessons
+<!-- Rules learned from real work, added only after the user approves (see .claude/skills/GROWING.md).
+     Format: - YYYY-MM-DD: <rule> (why: <one clause>) -->

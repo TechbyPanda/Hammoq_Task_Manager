@@ -22,9 +22,16 @@ Task manager monorepo (npm workspaces + Turborepo, Node >= 24, TypeScript).
 
 ## Rules
 - Follow the `node-ts` skill for backend work and `react-ts` for frontend work.
+- Multi-file features are planned first with the `plan-feature` skill into `docs/features/<feature>.md`;
+  "do T3" / "next ticket" means build that ticket from the spec.
 - Smallest diff that solves the task. Ask before adding a dependency or changing shared code
   (`lib/apiClient.ts`, `middleware/`, `errors/`, `components/ui/`).
 - Functions everywhere; classes only for error types (`AppError`, `ApiError`).
+
+## Growing the skills
+Skills (`.claude/skills/`) grow from real work: follow `.claude/skills/GROWING.md`. In short, when the user
+corrects a repeatable mistake, a problem repeats, or they say "always"/"never", propose a one-line rule for
+the right skill's `## Lessons` and add it only after they approve.
 
 ## Gotchas
 - Auth is an httpOnly `access_token` cookie set by the API; the web client uses `withCredentials`, so the

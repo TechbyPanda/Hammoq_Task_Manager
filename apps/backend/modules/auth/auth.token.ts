@@ -16,6 +16,10 @@ export const AUTH_COOKIE_OPTIONS: CookieOptions = {
   maxAge: TOKEN_TTL_SECONDS * 1000,
 };
 
+// Same options minus maxAge: with maxAge, clearCookie sets a new expiry instead of deleting the cookie.
+const { maxAge: _maxAge, ...clearOptions } = AUTH_COOKIE_OPTIONS;
+export const AUTH_COOKIE_CLEAR_OPTIONS: CookieOptions = clearOptions;
+
 export const signToken = (userId: string) =>
   jwt.sign({}, JWT_SECRET, { subject: userId, expiresIn: TOKEN_TTL_SECONDS });
 
