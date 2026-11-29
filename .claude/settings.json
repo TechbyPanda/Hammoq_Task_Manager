@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-changed-apps.mjs\"",
+            "timeout": 240,
+            "statusMessage": "Type-checking and linting changed apps..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -10,7 +10,8 @@
     "dev": "nodemon --ext ts,json --ignore dist --exec \"tsx --env-file-if-exists=.env index.ts\"",
     "build": "tsc",
     "start": "node --env-file-if-exists=.env dist/index.js",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "bcryptjs": "3.0.3",
@@ -30,6 +31,7 @@
     "@types/node": "26.4.1",
     "nodemon": "3.1.14",
     "tsx": "4.23.15",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
   }
 }
