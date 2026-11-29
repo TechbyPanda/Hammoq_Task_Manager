@@ -1,19 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants/routes";
 import type { SignInPayload } from "@/features/auth/auth.types";
 import { AuthCard } from "@/features/auth/components/AuthCard/AuthCard";
 import { SigninForm } from "@/features/auth/components/SigninForm/SigninForm";
+import { useSignIn } from "@/features/auth/hooks/useAuthMutations";
 
 export function SigninPage() {
-  // TODO(F02-4): Replace this placeholder with the real flow, the same way SignupPage does it:
-  //   - get { mutate, isPending, error } from your useSignIn() hook
-  //   - on success, send the user to the task board
-  //   - pass isPending and error down to <SigninForm> (they are hard-coded below)
-  // Question: should it be router.push or router.replace after sign-in? Why?
+  const router = useRouter();
+  const { mutate: signIn, isPending, error } = useSignIn();
+
   const handleSignIn = (payload: SignInPayload) => {
-    window.alert(`Sign-in not wired yet. Would send: ${payload.email}`);
+    signIn(payload, { onSuccess: () => router.replace(ROUTES.home) });
   };
 
   return (
@@ -26,7 +26,7 @@ export function SigninPage() {
       }
       title="Sign in"
     >
-      <SigninForm isSubmitting={false} onSubmit={handleSignIn} submitError={null} />
+      <SigninForm isSubmitting={isPending} onSubmit={handleSignIn} submitError={error} />
     </AuthCard>
   );
 }

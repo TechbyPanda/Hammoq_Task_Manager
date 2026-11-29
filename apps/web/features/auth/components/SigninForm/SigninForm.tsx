@@ -1,7 +1,8 @@
 "use client";
 
-import type { FormEvent } from "react";
-import type { SignInPayload } from "@/features/auth/auth.types";
+import { useState, type FormEvent } from "react";
+import type { FieldErrors, SignInField, SignInPayload } from "@/features/auth/auth.types";
+import { hasFieldErrors, toFieldErrorMap, validateSignIn } from "@/features/auth/auth.validation";
 import { Button } from "@/components/ui/Button/Button";
 import { ErrorMessage } from "@/components/ui/FeedbackMessage/ErrorMessage";
 import { FormField } from "@/components/ui/FormField/FormField";
@@ -22,30 +23,49 @@ function readFormValues(form: HTMLFormElement): SignInPayload {
   };
 }
 
+function toSignInPayload(values: SignInPayload): SignInPayload {
+  return {
+    email: values.email.trim(),
+    password: values.password,
+  };
+}
+
 export function SigninForm({ onSubmit, isSubmitting, submitError }: SigninFormProps) {
-  // TODO(F02-5): Add client-side validation, following SignupForm:
-  //   - keep ONLY the client errors in state (which type from auth.types fits?)
-  //   - call your validateSignIn() before onSubmit, and stop if there are errors
-  //   - trim the email before sending, but NOT the password. Why not the password?
-  // Right now it sends whatever was typed, with no checks.
+  const [clientErrors, setClientErrors] = useState<FieldErrors<SignInField>>({});
+
+  const serverErrors: FieldErrors = submitError ? toFieldErrorMap(submitError.fieldErrors) : {};
+  const errorFor = (field: SignInField) => clientErrors[field] ?? serverErrors[field];
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onSubmit(readFormValues(event.currentTarget));
+    const values = readFormValues(event.currentTarget);
+    const errors = validateSignIn(values);
+
+    setClientErrors(errors);
+    if (hasFieldErrors(errors)) return;
+
+    onSubmit(toSignInPayload(values));
   };
 
   return (
     <form className={styles.form} noValidate onSubmit={handleSubmit}>
       <FormField
         autoComplete="email"
+        error={errorFor("email")}
         label="Email"
         name="email"
         placeholder="you@example.com"
         required
         type="email"
       />
-      {/* TODO(F02-6): Add the password field. Which autoComplete value does sign-in use,
-          and what goes wrong for users if you copy "new-password" from sign-up?
-          Then pass `error` to BOTH fields. Can a sign-in 401 ever have field errors? */}
+      <FormField
+        autoComplete="current-password"
+        error={errorFor("password")}
+        label="Password"
+        name="password"
+        required
+        type="password"
+      />
       {submitError && <ErrorMessage message={submitError.message} />}
       <Button disabled={isSubmitting} type="submit">
         {isSubmitting ? "Signing in…" : "Sign in"}

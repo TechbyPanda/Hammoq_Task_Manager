@@ -12,3 +12,8 @@ export const SIGN_UP_MESSAGES = {
   passwordTooLong: `Password must be at most ${PASSWORD_MAX_LENGTH} characters.`,
   passwordMismatch: "Passwords do not match.",
 } as const;
+
+export const SIGN_IN_MESSAGES = {
+  emailInvalid: SIGN_UP_MESSAGES.emailInvalid,
+  passwordRequired: "Enter your password.",
+} as const;
