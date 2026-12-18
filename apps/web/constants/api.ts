@@ -4,6 +4,8 @@ export const API_TIMEOUT_MS = 10_000;
 
 export const API_ENDPOINTS = {
   TASKS: "/task",
+  AUTH_SIGN_UP: "/auth/signup",
+  AUTH_SIGN_IN: "/auth/signin",
 } as const;
 
 export const FALLBACK_ERROR_MESSAGE = "Something went wrong. Please try again.";
