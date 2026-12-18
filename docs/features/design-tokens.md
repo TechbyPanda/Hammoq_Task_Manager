@@ -1,6 +1,6 @@
 # Design tokens and consistent page layout
 
-Status: draft
+Status: in-progress
 Requested: 2026-11-29 · "we also don't have proper global CSS, right? We have multiple files with different
 padding structures, and all those variables are also not present"
 
@@ -88,12 +88,13 @@ None.
 ## Tickets
 
 ### T1 — Tokens in globals.css + design.md
-- **Status:** todo
+- **Status:** done
 - **Skill:** react-ts
 - **Read:** react-ts/ui.md, react-ts/themes.md
 - **Depends on:** —
 - **Goal:** All tokens exist on `:root` and the theme is written down; nothing uses them yet.
-- **Where:** `apps/web/app/globals.css`, `docs/design.md` (new).
+- **Where:** `apps/web/app/globals.css`, `docs/design.md` (new), `apps/web/app/layout.tsx` (move the Geist
+  font variable classes from `<body>` to `<html>` so `--font-sans` resolves on `:root`).
 - **Follow:** the Tokens section above (exact names and values); themes.md "recorded in docs/design.md".
 - **Constraints:** group tokens with a one-line comment per group; one `@media (max-width: 600px)` block
   that only redefines `--page-gutter`, `--page-padding-top`, `--page-padding-bottom`; `html`/`body` use
@@ -101,13 +102,14 @@ None.
   "no literals in CSS modules" rule.
 - **Out of scope:** any `*.module.css` file.
 - **Done when:**
-  - [ ] DevTools → `<html>` → Computed shows the tokens; at 360px `--page-gutter` is 16px.
-  - [ ] The app looks unchanged (nothing uses the tokens yet).
-  - [ ] Type-check, lint and tests pass.
+  - [x] DevTools → `<html>` → Computed shows the tokens; at 360px `--page-gutter` is 16px.
+        (Verified from the served page: Geist classes on `<html>`, tokens + 600px block in the served CSS.)
+  - [x] The app looks unchanged (nothing uses the tokens yet; `html`/`body` read the same values via tokens).
+  - [x] Type-check, lint and tests pass.
 - **Stop:** summarise the diff, mark this ticket done, and wait.
 
 ### T2 — Shared UI components use tokens
-- **Status:** todo
+- **Status:** in-progress
 - **Skill:** react-ts
 - **Read:** react-ts/ui.md
 - **Depends on:** T1
@@ -119,10 +121,11 @@ None.
 - **Constraints:** CSS values only. No class renames, no TSX changes; focus rings stay visible.
 - **Out of scope:** feature CSS, new variants.
 - **Done when:**
-  - [ ] The grep from Acceptance criteria returns nothing for these 3 files.
+  - [x] The grep from Acceptance criteria returns nothing for these 3 files.
   - [ ] Buttons (primary/secondary/danger, hover, focus, disabled) and inputs (error state) look the same
         on `/auth/signin` and `/task/new` (before/after screenshots).
-  - [ ] Type-check, lint and tests pass.
+        (Pending: no browser in the session; to be checked by the user.)
+  - [x] Type-check, lint and tests pass.
 - **Stop:** summarise the diff, mark this ticket done, and wait.
 
 ### T3 — Auth screens use tokens
@@ -180,3 +183,6 @@ None.
 
 ## Changelog
 - 2026-11-29 — Spec created.
+- 2026-11-29 — T1: added `app/layout.tsx` to Where. `--font-sans` references `--font-geist-sans`, which Next
+  defined on `<body>`; a custom property is resolved where it's declared, so on `:root` it would be invalid
+  and the app would fall back to a serif font. The Geist classes move to `<html>` (user's choice).

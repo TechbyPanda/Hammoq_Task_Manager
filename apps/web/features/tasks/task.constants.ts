@@ -6,6 +6,14 @@ export const TASK_STATUS_OPTIONS: ReadonlyArray<{ value: TaskStatus; label: stri
   { value: "done", label: "Done" },
 ];
 
+// Custom drag data type, so text or links dragged in from elsewhere are never treated as a task.
+export const TASK_DRAG_TYPE = "application/x-task-id";
+
+export const TASK_MOVE_LABELS = {
+  label: "Move to",
+  placeholder: "Choose status",
+} as const;
+
 // Same limits as the backend validator, so the browser catches them first.
 export const TASK_TITLE_MAX_LENGTH = 200;
 export const TASK_DESCRIPTION_MAX_LENGTH = 2000;
@@ -15,4 +23,5 @@ export const TASK_MESSAGES = {
   loadingTask: "Loading task…",
   loadError: "Task could not be loaded.",
   confirmDelete: "Delete this task? This cannot be undone.",
+  moveError: "Task could not be moved. Please try again.",
 } as const;
