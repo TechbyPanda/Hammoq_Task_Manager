@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { CartPanel } from "@/features/cart/components/CartPanel/CartPanel";
+import { useCart } from "@/features/cart/hooks/useCart";
 import { ProductFilters } from "@/features/products/components/ProductFilters/ProductFilters";
 import { ProductList } from "@/features/products/components/ProductList/ProductList";
 import {
@@ -33,6 +35,7 @@ export function ProductCatalogPage() {
     DEFAULT_PRODUCT_FILTERS,
   );
   const visibleProducts = filterProducts(PRODUCTS, filters);
+  const cart = useCart();
 
   const handleFiltersChange = (next: ProductFilterValues) => {
     setFilters(next);
@@ -50,12 +53,22 @@ export function ProductCatalogPage() {
           ({visibleProducts.length} of {PRODUCTS.length})
         </span>
       </h1>
-      <ProductFilters
-        filters={filters}
-        onChange={handleFiltersChange}
-        onReset={handleReset}
-      />
-      <ProductList products={visibleProducts} />
+      <div className={styles.layout}>
+        <div>
+          <ProductFilters
+            filters={filters}
+            onChange={handleFiltersChange}
+            onReset={handleReset}
+          />
+          <ProductList onAddToCart={cart.addItem} products={visibleProducts} />
+        </div>
+        <CartPanel
+          items={cart.items}
+          onQuantityChange={cart.changeQuantity}
+          onRemove={cart.removeItem}
+          summary={cart.summary}
+        />
+      </div>
     </main>
   );
 }

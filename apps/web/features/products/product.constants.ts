@@ -32,4 +32,5 @@ export const PRODUCT_MESSAGES = {
   title: "Products",
   empty: "No products match these filters.",
   reset: "Reset filters",
+  addToCart: "Add to cart",
 } as const;
