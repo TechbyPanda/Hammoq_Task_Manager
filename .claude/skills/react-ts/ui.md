@@ -11,9 +11,40 @@ there is no spec and the screen is new, ask before designing it (purpose, data, 
   look? Agree one with the user from [themes.md](themes.md) before styling anything.
 - Use design tokens (CSS variables in `globals.css`) for colour, spacing, radius, font size and shadow.
   No new hex values or one-off pixel sizes in component CSS. If a token is missing, add it once to
-  `globals.css`, not inline. If the repo has no tokens yet, say so and match existing values exactly.
+  `globals.css`, not inline. If the repo has no tokens yet, say so and use the default scale below.
 - One visual language: same button for the same kind of action, same spacing between the same kinds of
   elements, same wording for the same thing.
+
+### Default scale (when the repo has no tokens)
+Every value comes from these lists; never invent one. Between two steps, pick the nearer one.
+
+| What | Values |
+|---|---|
+| Spacing (padding, margin, gap) | 4 · 8 · 12 · 16 · 24 · 32 · 48px = `0.25 · 0.5 · 0.75 · 1 · 1.5 · 2 · 3rem` |
+| Font size | 12 · 14 · 16 · 20 · 24 · 32px = `0.75 · 0.875 · 1 · 1.25 · 1.5 · 2rem`; weights 400 and 600 only |
+| Line height | 1.5 text · 1.2 headings |
+| Radius | 4px small (checkbox, tag) · 8px inputs, buttons, cards · 999px pills and chips |
+| Border | `1px solid` border colour |
+| Focus | `outline: 2px solid` primary; `outline-offset: 2px` |
+| Control height | 40px (`2.5rem`) for buttons, inputs, chips |
+| Shadow | none, or `0 1px 2px rgb(0 0 0 / 6%)` for a raised card |
+| Motion | `150ms ease` |
+
+| Colour role | Value | Colour role | Value |
+|---|---|---|---|
+| bg (page) | `#f9fafb` | border | `#d1d5db` |
+| surface (cards, inputs) | `#ffffff` | border hover | `#9ca3af` |
+| text | `#111827` | primary | `#2563eb` |
+| muted text | `#6b7280` | primary soft (selected bg) | `#eff6ff` |
+| danger | `#dc2626` | success | `#15803d` |
+
+Which spacing goes where:
+- **4:** icon ↔ its text.
+- **8:** items in one group (chips, buttons in a row, label ↔ input); vertical padding of a control.
+- **12:** horizontal padding of a control (so a control is `padding: 8px 12px`).
+- **16:** card padding; gap between cards.
+- **24:** between sections of a page.
+- **32–48:** page padding and big breaks.
 
 ## 2. Semantic HTML
 - Use the element that already means the thing: `<button>` for actions, `<a>`/`Link` for navigation,

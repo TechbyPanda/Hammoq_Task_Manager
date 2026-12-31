@@ -1,0 +1,138 @@
+.scheduler {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.scheduler h1 {
+  margin: 0 0 1.5rem;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+.limitField {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.controls select,
+.controls button {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+}
+
+.controls button {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.controls select:disabled,
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.controls select:focus-visible,
+.controls button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Job list */
+.jobList {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  list-style: none;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 1fr 3rem 4.5rem;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #6b7280;
+}
+
+.jobName {
+  color: #111827;
+  font-weight: 600;
+}
+
+.status {
+  text-align: right;
+}
+
+.track {
+  grid-column: 1 / -1;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #2563eb;
+}
+
+/* The row's data-status decides how it looks. */
+.job[data-status="running"] {
+  border-color: #2563eb;
+}
+
+.job[data-status="running"] .bar {
+  animation: fill linear forwards;
+}
+
+.job[data-status="success"] .bar {
+  width: 100%;
+  background: #15803d;
+}
+
+.job[data-status="success"] .status {
+  color: #15803d;
+}
+
+.job[data-status="failed"] .bar {
+  width: 100%;
+  background: #dc2626;
+}
+
+.job[data-status="failed"] .status,
+.error {
+  color: #dc2626;
+}
+
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job[data-status="running"] .bar {
+    width: 50%;
+    animation: none;
+  }
+}

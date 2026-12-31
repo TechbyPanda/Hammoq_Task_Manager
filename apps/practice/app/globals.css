@@ -1,0 +1,11 @@
+*{
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  margin: 0;
+  background: #f6f7fb;
+  color: #1f2937;
+  font-family: system-ui, sans-serif;
+}
